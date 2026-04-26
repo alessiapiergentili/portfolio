@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musculoskeletal Multibody Modelling — Alessia Piergentili</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-back">← Back to Portfolio</a>
+  <span class="nav-num">03 / 06</span>
+</nav>
+
+<header class="proj-header proj-header-split-full">
+  <div class="proj-header-text">
+    <span class="proj-cat">Biomechanics · 2025</span>
+    <h1 class="proj-title">Musculoskeletal<br>Multibody Modelling</h1>
+    <p class="proj-subtitle">Multibody simulation of bipedal android locomotion in MSC Adams — from rigid-body assembly to flexible FE body analysis across a full walking cycle.</p>
+    <div class="proj-meta-row">
+      <div class="proj-meta-item"><span class="proj-meta-label">Course</span><span class="proj-meta-value">Biomechanics</span></div>
+      <div class="proj-meta-item"><span class="proj-meta-label">Year</span><span class="proj-meta-value">2025</span></div>
+      <div class="proj-meta-item"><span class="proj-meta-label">Tools</span><span class="proj-meta-value">MSC Adams · FEM · PID Control</span></div>
+    </div>
+  </div>
+  <div class="proj-header-img-full">
+    <img src="assets/multibody-model.png" alt="Bipedal android multibody model in MSC Adams" style="height:420px;object-fit:contain;margin-left:-40px;">
+  </div>
+</header>
+
+<main class="proj-body">
+  <div class="proj-visual">
+    <div class="img-grid" style="gap:16px;">
+      <figure>
+        <img src="assets/multibody-angles.png" alt="Hip and knee joint angle profiles during walking" style="width:100%;height:300px;object-fit:contain;display:block;background:#fff;">
+        <figcaption>Hip and knee joint angle profiles (left and right) over a 5-second walking simulation, showing physiologically consistent oscillatory patterns driven by spline-based and PID torque actuation.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/multibody-flex.png" alt="Flexible body mode shape on lower limb" style="width:100%;height:300px;object-fit:contain;display:block;background:#fff;">
+        <figcaption>Flexible body analysis of the upper leg segment: first deformation mode shape visualised in MSC Adams, with modal frequency and cycle parameters used to assess dynamic stress during gait.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="proj-content">
+    <div class="proj-section">
+      <h2>Overview</h2>
+      <p>This project developed a multibody model of a bipedal android in MSC Adams to simulate human-like locomotion and analyze mechanical loads on joints and body segments during walking. The work progressively integrated rigid-body mechanics, contact dynamics, active control, and flexible body modeling into a complete biomechanical simulation pipeline.</p>
+    </div>
+    <div class="proj-section">
+      <h2>Methodology</h2>
+      <div class="step-list">
+        <div class="step"><span class="step-num">01</span><div><strong>Model Assembly</strong><p>A multi-segment rigid-body android was built in Adams from imported CAD geometry, with anatomically consistent revolute joints and material properties assigned to each segment.</p></div></div>
+        <div class="step"><span class="step-num">02</span><div><strong>Passive &amp; Active Elements</strong><p>Ankle stability was introduced via spring-damper elements tuned through a Design of Experiment campaign. Active torque control was implemented at the knee using both direct spline-based actuation and a PID feedback controller.</p></div></div>
+        <div class="step"><span class="step-num">03</span><div><strong>Balance &amp; Gait</strong><p>Floor contact was modeled via Hertzian sphere-to-plane elements. PID-based hip torques maintained upright balance, while physiologically derived joint angle profiles drove a complete two-step walking cycle.</p></div></div>
+        <div class="step"><span class="step-num">04</span><div><strong>Flexible Body Analysis</strong><p>A lower-limb segment was converted to a flexible FE body. Von Mises stress distributions were extracted across the full gait cycle, identifying peak stress regions during stance and swing phases.</p></div></div>
+      </div>
+    </div>
+    <div class="proj-section">
+      <h2>Key Outcomes</h2>
+      <div class="outcomes">
+        <div class="outcome-card"><div class="outcome-val">Rigid &amp; Flexible</div><div class="outcome-desc">Combined rigid-body dynamics with FE-based flexible body modeling to capture both global motion and local stress distributions across a full walking cycle.</div></div>
+        <div class="outcome-card"><div class="outcome-val">Closed-Loop Control</div><div class="outcome-desc">Implemented and compared PID feedback and direct torque actuation strategies to drive physiologically realistic hip and knee joint motion during bipedal gait.</div></div>
+        <div class="outcome-card"><div class="outcome-val">Load Analysis</div><div class="outcome-desc">Extracted time-varying joint reaction forces, torques, and Von Mises stress fields on deformable limb segments, identifying peak loading conditions during locomotion.</div></div>
+      </div>
+    </div>
+    <div class="proj-section">
+      <h2>Tools &amp; Skills Applied</h2>
+      <div class="tags">
+        <span class="tag">MSC Adams</span><span class="tag">Multibody Dynamics</span><span class="tag">FEM</span><span class="tag">PID Control</span><span class="tag">Flexible Body</span><span class="tag">Gait Analysis</span><span class="tag">Contact Dynamics</span><span class="tag">Von Mises Stress</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-nav">
+    <a href="project-cfd.html" class="proj-nav-back">← Cardiovascular Flow Simulation</a>
+    <a href="project-dbs.html" class="proj-nav-next">Next: STN-DBS MER Signal Analysis →</a>
+  </div>
+</main>
+
+<footer class="proj-footer">
+  <span>© 2026 Alessia Piergentili</span>
+  <span>Politecnico di Torino · MSc Biomedical Engineering</span>
+</footer>
+</body>
+</html>

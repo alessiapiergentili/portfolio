@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STN-DBS MER Signal Analysis — Alessia Piergentili</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-back">← Back to Portfolio</a>
+  <span class="nav-num">04 / 06</span>
+</nav>
+
+<header class="proj-header proj-header-split-full">
+  <div class="proj-header-text">
+    <span class="proj-cat">Neuroengineering · 2025</span>
+    <h1 class="proj-title">STN-DBS MER<br>Signal Analysis</h1>
+    <p class="proj-subtitle">Microelectrode recording analysis during deep brain stimulation surgery for Parkinson's Disease: electrophysiological feature extraction and variability characterisation.</p>
+    <div class="proj-meta-row">
+      <div class="proj-meta-item"><span class="proj-meta-label">Course</span><span class="proj-meta-value">Neuroengineering</span></div>
+      <div class="proj-meta-item"><span class="proj-meta-label">Year</span><span class="proj-meta-value">2025</span></div>
+      <div class="proj-meta-item"><span class="proj-meta-label">Tools</span><span class="proj-meta-value">MATLAB · Python · Signal Processing · Statistics</span></div>
+    </div>
+  </div>
+  <div class="proj-header-img-full">
+    <img src="assets/dbs-method.png" alt="MER anatomical trajectory and 3D STN reconstruction" style="height:300px;object-fit:contain;">
+  </div>
+</header>
+
+<main class="proj-body">
+
+  <div class="proj-visual">
+    <div class="img-grid" style="gap:16px;">
+      <figure>
+        <img src="assets/dbs-correlations.jpeg" alt="Correlation plots between MER features and clinical variables" style="width:100%;height:300px;object-fit:contain;display:block;background:#fff;">
+        <figcaption>Significant correlations (p&lt;0.05) between MER features (FR, ISI mean, LV_ISI, %Burst) and clinical variables (age, disease duration) for IN- and OUT-STN recordings across hemispheres.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/dbs-fr-rms.jpeg" alt="FR and RMS over time for OUT-STN and IN-STN recordings" style="width:100%;height:300px;object-fit:contain;display:block;background:#fff;">
+        <figcaption>FR(t) and RMS(t) over time (1.0 s window) for representative OUT-STN (top) and IN-STN (bottom) recordings — Patient 16, right hemisphere.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="proj-content">
+
+    <div class="proj-section">
+      <h2>Overview</h2>
+      <p>Deep brain stimulation (DBS) of the subthalamic nucleus (STN) is a well-established surgical treatment for advanced Parkinson's Disease. During surgery, microelectrode recordings (MER) are used intraoperatively to guide electrode placement by identifying characteristic neural firing patterns of the STN.</p>
+      <p>This project analysed MER signals acquired at different depths along the surgical trajectory to extract electrophysiological features distinguishing STN from surrounding structures, and to characterise within-STN signal variability.</p>
+    </div>
+
+    <div class="proj-section">
+      <h2>Methodology</h2>
+      <div class="step-list">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <strong>Signal Preprocessing</strong>
+            <p>Raw MER signals filtered (bandpass 300–3000 Hz), denoised and segmented into depth-labelled epochs corresponding to anatomical regions along the trajectory.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <strong>Spike Detection &amp; Sorting</strong>
+            <p>Action potentials detected via threshold-based methods. Spike sorting performed to separate multi-unit activity and isolate dominant units per depth.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <strong>Feature Extraction</strong>
+            <p>Electrophysiological features extracted per depth: firing rate, inter-spike interval (ISI) distribution, burst index, background noise level and spectral power in beta band (13–30 Hz).</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <div>
+            <strong>Statistical Analysis</strong>
+            <p>Feature distributions compared across anatomical zones. Variability characterised using descriptive statistics and non-parametric tests. Results discussed in the context of STN boundary identification.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-section">
+      <h2>Key Outcomes</h2>
+      <div class="outcomes">
+        <div class="outcome-card">
+          <div class="outcome-val">FR &amp; ISI</div>
+          <div class="outcome-desc">Firing rate and ISI mean significantly correlated with disease duration and patient age (p&lt;0.05)</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-val">Hemisphere</div>
+          <div class="outcome-desc">Right hemisphere showed stronger and more consistent correlations across all extracted features</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-val">STN vs OUT</div>
+          <div class="outcome-desc">IN-STN recordings exhibited higher FR variability and %Burst compared to OUT-STN, enabling reliable boundary detection</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-section">
+      <h2>Download Report</h2>
+      <p>The full technical report — including signal processing pipeline, statistical analysis and clinical interpretation — is available for download.</p>
+      <a href="assets/dbs-report.pdf" download class="download-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Report (PDF)
+      </a>
+    </div>
+
+    <div class="proj-section">
+      <h2>Tools &amp; Skills Applied</h2>
+      <div class="tags">
+        <span class="tag">MATLAB</span>
+        <span class="tag">Python</span>
+        <span class="tag">Signal Processing</span>
+        <span class="tag">Spike Sorting</span>
+        <span class="tag">Electrophysiology</span>
+        <span class="tag">Statistical Analysis</span>
+        <span class="tag">Parkinson's Disease</span>
+        <span class="tag">Deep Brain Stimulation</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="proj-nav">
+    <a href="project-multibody.html" class="proj-nav-back">← Musculoskeletal Multibody Modelling</a>
+    <a href="project-coating.html" class="proj-nav-next">Next: Multifunctional Coating →</a>
+  </div>
+
+</main>
+
+<footer class="proj-footer">
+  <span>© 2026 Alessia Piergentili</span>
+  <span>Politecnico di Torino · MSc Biomedical Engineering</span>
+</footer>
+</body>
+</html>

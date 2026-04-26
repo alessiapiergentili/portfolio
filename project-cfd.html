@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardiovascular Flow Simulation — Alessia Piergentili</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-back">← Back to Portfolio</a>
+  <span class="nav-num">02 / 06</span>
+</nav>
+
+<header class="proj-header proj-header-split-full">
+  <div class="proj-header-text">
+    <span class="proj-cat">Cardiovascular Biomechanics · 2025</span>
+    <h1 class="proj-title">Cardiovascular<br>Flow Simulation</h1>
+    <p class="proj-subtitle">Patient-specific CFD of blood flow in the descending aorta and iliac bifurcation — from MRI segmentation to OSI mapping — using SimVascular and ParaView.</p>
+    <div class="proj-meta-row">
+      <div class="proj-meta-item"><span class="proj-meta-label">Course</span><span class="proj-meta-value">Biomechanics of the Cardiovascular System</span></div>
+      <div class="proj-meta-item"><span class="proj-meta-label">Year</span><span class="proj-meta-value">2025</span></div>
+      <div class="proj-meta-item"><span class="proj-meta-label">Tools</span><span class="proj-meta-value">SimVascular · ParaView</span></div>
+    </div>
+  </div>
+  <div class="proj-header-img-full">
+    <img src="assets/cfd-pipeline.jpeg" alt="Segmentation and 3D reconstruction pipeline" style="height:300px;object-fit:contain;">
+  </div>
+</header>
+
+<main class="proj-body">
+
+  <div class="proj-visual">
+    <div class="img-grid" style="gap:16px;">
+      <figure>
+        <img src="assets/cfd-segmentation.jpeg" alt="MRI-based lumen segmentation in SimVascular" style="width:100%;height:300px;object-fit:cover;display:block;">
+        <figcaption>MRI-based lumen contour segmentation of the iliac bifurcation in SimVascular, with lofted 3D surface model and cross-sectional slice overlay.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/cfd-wss-osi.png" alt="TAWSS, OSI and pressure maps" style="width: 100%; height: 300px; object-fit: contain; display: block; background: #fff; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial">
+        <figcaption>Comparison of TAWSS, OSI and time-averaged pressure maps between estimated (A) and patient-specific calibrated (B) Windkessel boundary conditions, with Boolean subtraction of the difference (C).</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="proj-content">
+
+    <div class="proj-section">
+      <h2>Overview</h2>
+      <p>This project applied computational fluid dynamics (CFD) to patient-specific blood flow simulation in the descending aorta and iliac bifurcation, using clinical MRI data from a healthy 67-year-old male. The full pipeline — from image segmentation to haemodynamic post-processing — was implemented in SimVascular and ParaView. The final objective was to compute and map the Oscillatory Shear Index (OSI), a key indicator of atherogenic risk linked to oscillatory wall shear stress (WSS).</p>
+    </div>
+
+    <div class="proj-section">
+      <h2>Methodology</h2>
+      <div class="step-list">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <strong>Segmentation &amp; 3D Reconstruction</strong>
+            <p>MRI images were imported into SimVascular and vascular lumen contours were extracted using the level-set segmentation method. Contours were lofted into a closed 3D PolyData surface model, with local Laplacian smoothing applied at the iliac bifurcation.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <strong>Meshing &amp; Boundary Conditions</strong>
+            <p>A volumetric finite-element mesh was generated with boundary layer refinement near vessel walls. A physiological pulsatile inflow waveform was imposed at the inlet, and resistance-type outlet conditions (p = RQ) were calibrated to yield a mean iliac pressure of 107 mmHg with a 50/50 flow split between the two iliacs.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <strong>CFD Simulation</strong>
+            <p>Blood was modelled as an incompressible Newtonian fluid (μ = 0.04 Poise, ρ = 1.06 g/cm³). The unsteady Navier–Stokes equations were solved over multiple cardiac cycles in SimVascular until periodic convergence was reached.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <div>
+            <strong>Post-Processing</strong>
+            <p>Results were analysed in ParaView. WSS-based haemodynamic descriptors — TAWSS, OSI, and transWSS — were computed using Calculator and Temporal Statistics filters. Volumetric flow was explored via velocity slices, streamlines, and helicity analysis (H<sub>k</sub> = v · ω).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-section">
+      <h2>Key Outcomes</h2>
+      <div class="outcomes">
+        <div class="outcome-card">
+          <div class="outcome-val">OSI Map</div>
+          <div class="outcome-desc">Colorimetric map of oscillatory shear index (0–0.5) over the vessel surface, highlighting disturbed flow regions near the bifurcation.</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-val">TAWSS &amp; transWSS</div>
+          <div class="outcome-desc">Spatial distribution of time-averaged and multidirectional WSS, identifying low-shear zones associated with atherogenic risk.</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-val">Flow Structures</div>
+          <div class="outcome-desc">3D streamlines and Local Normalized Helicity (LNH) maps revealing secondary and helical flow patterns through the iliac bifurcation.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-section">
+      <h2>Tools &amp; Skills Applied</h2>
+      <div class="tags">
+        <span class="tag">SimVascular</span>
+        <span class="tag">ParaView</span>
+        <span class="tag">CFD</span>
+        <span class="tag">Navier–Stokes</span>
+        <span class="tag">OSI</span>
+        <span class="tag">TAWSS</span>
+        <span class="tag">MRI Segmentation</span>
+        <span class="tag">Haemodynamics</span>
+        <span class="tag">WSS Analysis</span>
+        <span class="tag">Mesh Generation</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="proj-nav">
+    <a href="project-fem.html" class="proj-nav-back">← FEM Analysis of Orthopaedic Implants</a>
+    <a href="project-multibody.html" class="proj-nav-next">Next: Musculoskeletal Multibody Modelling →</a>
+  </div>
+
+</main>
+
+<footer class="proj-footer">
+  <span>© 2026 Alessia Piergentili</span>
+  <span>Politecnico di Torino · MSc Biomedical Engineering</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEM Analysis of Orthopaedic Implants — Alessia Piergentili</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-back">← Back to Portfolio</a>
+  <span class="nav-num">01 / 06</span>
+</nav>
+
+<header class="proj-header proj-header-split-full">
+  <div class="proj-header-text">
+    <span class="proj-cat">Biomechanics · 2025</span>
+    <h1 class="proj-title">FEM Analysis of<br>Orthopaedic Implants</h1>
+    <p class="proj-subtitle">Finite element modelling and simulation of joint prostheses under physiological loading conditions.</p>
+    <div class="proj-meta-row">
+      <div class="proj-meta-item"><span class="proj-meta-label">Course</span><span class="proj-meta-value">Biomechanics</span></div>
+      <div class="proj-meta-item"><span class="proj-meta-label">Year</span><span class="proj-meta-value">2025</span></div>
+      <div class="proj-meta-item"><span class="proj-meta-label">Tools</span><span class="proj-meta-value">ANSA · EPYLESIS · RETOMO · META</span></div>
+    </div>
+  </div>
+  <div class="proj-header-img-full">
+    <img src="assets/fem-displacement.png" alt="FEM displacement map of prosthesis" style="height:380px;object-fit:contain;margin-left:-20px;">
+  </div>
+</header>
+
+<main class="proj-body">
+
+  <div class="proj-visual">
+    <div class="img-grid" style="gap:16px;">
+      <figure>
+        <img src="assets/fem-mesh-ansa.png" alt="Surface mesh of prosthesis in ANSA" style="width:100%;height:300px;object-fit:cover;display:block;">
+        <figcaption>Triangulated surface mesh of the tibial implant generated in ANSA — 21,014 shell elements, zero quads, ready for FEM simulation.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fem-vonmises-tibia.png" alt="Von Mises stress map on tibia" style="width:100%;height:300px;object-fit:contain;display:block;background:#fff;">
+        <figcaption>Von Mises stress distribution on the tibial bone under point load (FORZA_PUNTUALE). Peak stress exceeds 28 MPa in the mid-diaphysis region.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="proj-content">
+
+    <div class="proj-section">
+      <h2>Overview</h2>
+      <p>This project focused on the finite element modelling and structural analysis of orthopaedic joint prostheses. Starting from medical imaging data, the geometry was reconstructed and prepared for simulation, allowing the assessment of mechanical behaviour under realistic physiological loading scenarios.</p>
+    </div>
+
+    <div class="proj-section">
+      <h2>Methodology</h2>
+      <div class="step-list">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <strong>Geometry Reconstruction</strong>
+            <p>Medical imaging data (CT scan) was imported and segmented using RETOMO to obtain a 3D solid model of the implant and surrounding bone tissue.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <strong>Preprocessing &amp; Meshing</strong>
+            <p>The geometry was prepared in ANSA: surface cleaning, volume meshing with tetrahedral and hexahedral elements, material property assignment and boundary condition definition.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <strong>FEM Simulation</strong>
+            <p>Structural simulations were run in EPYLESIS under physiological load cases including walking stance and stair climbing, with contact definition between implant and bone.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <div>
+            <strong>Post-processing</strong>
+            <p>Stress and strain distributions were visualised and analysed in META. Critical regions of high von Mises stress were identified and compared against material fatigue limits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-section">
+      <h2>Key Outcomes</h2>
+      <div class="outcomes">
+        <div class="outcome-card">
+          <div class="outcome-val">Von Mises</div>
+          <div class="outcome-desc">Stress distribution mapped across implant and bone interface</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-val">Contact</div>
+          <div class="outcome-desc">Implant–bone contact pressure analysis under loading</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-val">Fatigue</div>
+          <div class="outcome-desc">Critical region identification relative to material limits</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-section">
+      <h2>Tools &amp; Skills Applied</h2>
+      <div class="tags">
+        <span class="tag">ANSA</span>
+        <span class="tag">EPYLESIS</span>
+        <span class="tag">RETOMO</span>
+        <span class="tag">META</span>
+        <span class="tag">FEM</span>
+        <span class="tag">Mesh Generation</span>
+        <span class="tag">Structural Analysis</span>
+        <span class="tag">CT Segmentation</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="proj-nav">
+    <a href="index.html#projects" class="proj-nav-back">← All Projects</a>
+    <a href="project-cfd.html" class="proj-nav-next">Next: Cardiovascular Flow Simulation →</a>
+  </div>
+
+</main>
+
+<footer class="proj-footer">
+  <span>© 2026 Alessia Piergentili</span>
+  <span>Politecnico di Torino · MSc Biomedical Engineering</span>
+</footer>
+
+</body>
+</html>

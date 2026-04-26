@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinical Patient Classification — Alessia Piergentili</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-back">← Back to Portfolio</a>
+  <span class="nav-num">06 / 06</span>
+</nav>
+
+<header class="proj-header">
+  <div class="proj-header-inner">
+    <span class="proj-cat">Machine Learning · 2025</span>
+    <h1 class="proj-title">Clinical Patient<br>Classification</h1>
+    <p class="proj-subtitle">End-to-end supervised learning pipeline applied to a structured intensive-care dataset (MIMIC), with the goal of building a binary classifier for patient risk stratification in ICU settings.</p>
+    <div class="proj-meta-row">
+      <div class="proj-meta-item"><span class="proj-meta-label">Course</span><span class="proj-meta-value">AI in Medicine</span></div>
+      <div class="proj-meta-item"><span class="proj-meta-label">Year</span><span class="proj-meta-value">2025</span></div>
+      <div class="proj-meta-item"><span class="proj-meta-label">Tools</span><span class="proj-meta-value">MATLAB · Machine Learning · Statistics</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="proj-body">
+
+  <div class="proj-visual">
+    <div class="img-grid" style="gap:16px;">
+      <figure>
+        <img src="assets/ai-dendrogram.jpeg" alt="Hierarchical clustering dendrogram" style="width:100%;height:300px;object-fit:contain;display:block;background:#fff;">
+        <figcaption>Hierarchical clustering dendrogram (ColorThreshold = 1.2) applied to Class 0 patients, used to partition the construction set into training and validation subsets ensuring balanced class representation.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/ai-som.jpeg" alt="Self-organising map — Class 0 Yes/No" style="width:100%;height:300px;object-fit:contain;display:block;background:#fff;">
+        <figcaption>Self-organising map (SOM01) with colour-coded hexagonal units showing cluster assignment for Class 0 patients, used alongside hierarchical clustering to construct representative training and validation splits.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="proj-content">
+
+    <div class="proj-section">
+      <h2>Overview</h2>
+      <p>End-to-end supervised learning pipeline applied to a structured intensive-care dataset, with the goal of building a binary classifier capable of distinguishing patient groups from measurable clinical features. The clinical motivation centred on decision-support for risk stratification in ICU settings.</p>
+    </div>
+
+    <div class="proj-section">
+      <h2>Methodology</h2>
+      <div class="step-list">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <strong>Descriptive Statistics</strong>
+            <p>Statistical characterisation of 83 clinical variables (continuous and categorical) through graphical representations and descriptive indicators, including outlier detection per class.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <strong>Feature Selection via Genetic Algorithm</strong>
+            <p>Wrapper-based selection tested across multiple crossover–mutation parameter pairs on two variable encodings, identifying the minimal informative subset.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <strong>Dataset Partitioning</strong>
+            <p>Construction set divided into training and validation sets using hierarchical clustering and self-organising maps, ensuring balanced and representative splits per class.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <div>
+            <strong>kNN Classification &amp; Evaluation</strong>
+            <p>Classifier trained and evaluated via confusion matrices on both sets, benchmarking two encoding strategies to assess their impact on generalisation performance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-section">
+      <h2>Key Outcomes</h2>
+      <div class="outcomes">
+        <div class="outcome-card">
+          <div class="outcome-val">71% / 65%</div>
+          <div class="outcome-desc">Classification accuracy on training and validation sets respectively.</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-val">4 / 83</div>
+          <div class="outcome-desc">Variables selected by the genetic algorithm out of the full 83-feature set.</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-val">Encoding</div>
+          <div class="outcome-desc">Yes/No representation consistently outperformed the codified alternative, identified as a critical factor for generalisation.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-section">
+      <h2>Tools &amp; Skills Applied</h2>
+      <div class="tags">
+        <span class="tag">MATLAB</span>
+        <span class="tag">kNN</span>
+        <span class="tag">Genetic Algorithm</span>
+        <span class="tag">Hierarchical Clustering</span>
+        <span class="tag">Self-Organising Maps</span>
+        <span class="tag">Feature Selection</span>
+        <span class="tag">Clinical Data</span>
+        <span class="tag">ICU · MIMIC</span>
+        <span class="tag">Statistics</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="proj-nav">
+    <a href="project-coating.html" class="proj-nav-back">← Multifunctional Coating</a>
+    <a href="index.html#projects" class="proj-nav-next">Back to all projects →</a>
+  </div>
+
+</main>
+
+<footer class="proj-footer">
+  <span>© 2026 Alessia Piergentili</span>
+  <span>Politecnico di Torino · MSc Biomedical Engineering</span>
+</footer>
+</body>
+</html>
